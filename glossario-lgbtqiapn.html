@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glossário LGBTQIAPN+ | Guia de Diversidade e Inclusão</title>
+    <meta name="description" content="Guia completo de nomenclaturas sobre população LGBTQIAPN+, gênero e sexualidade. Um recurso educativo sobre diversidade e inclusão.">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --trans-blue: #5BCEFA;
+            --trans-pink: #F5A9B8;
+            --trans-white: #FFFFFF;
+            
+            --purple-dark: #6B21A8;
+            --purple-mid: #8B5CF6;
+            --purple-light: #C084FC;
+            
+            --pink-dark: #DB2777;
+            --pink-mid: #EC4899;
+            --pink-light: #F9A8D4;
+            
+            --blue-dark: #1E40AF;
+            --blue-mid: #3B82F6;
+            --blue-light: #93C5FD;
+            
+            --bg-gradient: linear-gradient(135deg, #FDF2F8 0%, #F3E8FF 50%, #DBEAFE 100%);
+            
+            --font-display: 'DM Serif Display', serif;
+            --font-body: 'IBM Plex Sans', sans-serif;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: #1F2937;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Bandeira Trans */
+        .trans-flag {
+            display: flex;
+            width: 100%;
+            height: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .trans-flag > div {
+            flex: 1;
+        }
+        
+        .trans-flag .stripe-1,
+        .trans-flag .stripe-5 {
+            background: var(--trans-blue);
+        }
+        
+        .trans-flag .stripe-2,
+        .trans-flag .stripe-4 {
+            background: var(--trans-pink);
+        }
+        
+        .trans-flag .stripe-3 {
+            background: var(--trans-white);
+        }
+        
+        /* Container Principal */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        /* Cabeçalho */
+        .header {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.8s ease-out;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .header-content {
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 400;
+            font-style: italic;
+            background: linear-gradient(135deg, var(--pink-mid) 0%, var(--purple-mid) 50%, var(--blue-mid) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .header p {
+            font-size: 1.25rem;
+            color: #6B7280;
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+        
+        /* Categorias */
+        .categories {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            animation: fadeIn 0.8s ease-out 0.2s backwards;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .categories h2 {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            color: var(--purple-dark);
+        }
+        
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+        
+        .category-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 12px;
+            background: #F9FAFB;
+            transition: all 0.3s ease;
+        }
+        
+        .category-item:hover {
+            background: #F3F4F6;
+            transform: translateX(5px);
+        }
+        
+        .category-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+        
+        .category-icon.sigla { background: var(--purple-mid); }
+        .category-icon.genero { background: var(--blue-mid); }
+        .category-icon.sexualidade { background: var(--pink-mid); }
+        .category-icon.identidade { background: var(--purple-light); }
+        .category-icon.biologico { background: #FBBF24; }
+        .category-icon.respeito { background: #EF4444; }
+        
+        .category-name {
+            font-weight: 600;
+            color: #374151;
+            font-size: 0.95rem;
+        }
+        
+        /* Grid de Termos */
+        .terms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .terms-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Card de Termo */
+        .term-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            animation: fadeInUp 0.6s ease-out backwards;
+            position: relative;
+        }
+        
+        .term-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .term-card:nth-child(1) { animation-delay: 0.1s; }
+        .term-card:nth-child(2) { animation-delay: 0.15s; }
+        .term-card:nth-child(3) { animation-delay: 0.2s; }
+        .term-card:nth-child(4) { animation-delay: 0.25s; }
+        .term-card:nth-child(5) { animation-delay: 0.3s; }
+        .term-card:nth-child(6) { animation-delay: 0.35s; }
+        .term-card:nth-child(7) { animation-delay: 0.4s; }
+        .term-card:nth-child(8) { animation-delay: 0.45s; }
+        .term-card:nth-child(9) { animation-delay: 0.5s; }
+        
+        .term-header {
+            height: 6px;
+        }
+        
+        .term-content {
+            padding: 2rem;
+        }
+        
+        .term-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .term-title {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 400;
+            color: #111827;
+            line-height: 1.3;
+        }
+        
+        .term-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+        
+        .term-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .term-description {
+            color: #4B5563;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+        
+        .term-read-more {
+            margin-top: 1.25rem;
+            color: var(--purple-mid);
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .term-read-more:hover {
+            gap: 0.75rem;
+            color: var(--purple-dark);
+        }
+        
+        /* Cores por categoria */
+        .gradient-sigla { background: linear-gradient(135deg, #EC4899 0%, #8B5CF6 100%); }
+        .gradient-genero { background: linear-gradient(135deg, #60A5FA 0%, #34D399 100%); }
+        .gradient-sexualidade { background: linear-gradient(135deg, #F87171 0%, #FB923C 100%); }
+        .gradient-identidade { background: linear-gradient(135deg, #A78BFA 0%, #EC4899 100%); }
+        .gradient-biologico { background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%); }
+        .gradient-respeito { background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%); }
+        
+        .bg-sigla { background: var(--purple-mid); }
+        .bg-genero { background: var(--blue-mid); }
+        .bg-sexualidade { background: var(--pink-mid); }
+        .bg-identidade { background: var(--purple-light); }
+        .bg-biologico { background: #FBBF24; }
+        .bg-respeito { background: #EF4444; }
+        
+        /* Rodapé */
+        .footer {
+            background: linear-gradient(135deg, var(--pink-mid) 0%, var(--purple-mid) 50%, var(--blue-mid) 100%);
+            border-radius: 24px;
+            padding: 3rem 2rem;
+            text-align: center;
+            color: white;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 0.8s ease-out 0.6s backwards;
+        }
+        
+        .footer h3 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 400;
+            font-style: italic;
+        }
+        
+        .footer p {
+            font-size: 1.15rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+        
+        .footer-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            font-size: 2rem;
+        }
+        
+        .footer-icons span {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .footer-icons span:nth-child(1) { animation-delay: 0s; }
+        .footer-icons span:nth-child(2) { animation-delay: 0.5s; }
+        .footer-icons span:nth-child(3) { animation-delay: 1s; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* Expansão de Card */
+        .term-card.expanded {
+            grid-column: 1 / -1;
+        }
+        
+        .term-card.expanded .term-description {
+            max-height: none;
+        }
+        
+        .term-card.expanded .term-read-more {
+            display: none;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 640px) {
+            .header-content {
+                padding: 2rem 1.5rem;
+            }
+            
+            .categories,
+            .footer {
+                padding: 1.5rem;
+            }
+            
+            .term-content {
+                padding: 1.5rem;
+            }
+            
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Scroll suave */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Loading Animation */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Bandeira Trans no Topo -->
+    <div class="trans-flag">
+        <div class="stripe-1"></div>
+        <div class="stripe-2"></div>
+        <div class="stripe-3"></div>
+        <div class="stripe-4"></div>
+        <div class="stripe-5"></div>
+    </div>
+
+    <div class="container">
+        <!-- Cabeçalho -->
+        <header class="header">
+            <div class="trans-flag">
+                <div class="stripe-1"></div>
+                <div class="stripe-2"></div>
+                <div class="stripe-3"></div>
+                <div class="stripe-4"></div>
+                <div class="stripe-5"></div>
+            </div>
+            
+            <div class="header-content">
+                <h1>Glossário LGBTQIAPN+</h1>
+                <p>Guia de nomenclaturas sobre população, gênero e sexualidade</p>
+            </div>
+            
+            <div class="trans-flag">
+                <div class="stripe-1"></div>
+                <div class="stripe-2"></div>
+                <div class="stripe-3"></div>
+                <div class="stripe-4"></div>
+                <div class="stripe-5"></div>
+            </div>
+        </header>
+
+        <!-- Categorias -->
+        <section class="categories">
+            <h2>Categorias</h2>
+            <div class="category-grid">
+                <div class="category-item">
+                    <div class="category-icon sigla">📚</div>
+                    <span class="category-name">Sigla</span>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon genero">👥</div>
+                    <span class="category-name">Gênero</span>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon sexualidade">❤️</div>
+                    <span class="category-name">Sexualidade</span>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon identidade">✨</div>
+                    <span class="category-name">Identidade</span>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon biologico">🧬</div>
+                    <span class="category-name">Biológico</span>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon respeito">🤝</div>
+                    <span class="category-name">Respeito</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grid de Termos -->
+        <div class="terms-grid" id="termsGrid">
+            <!-- Os termos serão inseridos aqui pelo JavaScript -->
+        </div>
+
+        <!-- Rodapé -->
+        <footer class="footer">
+            <h3>Respeito e Diversidade</h3>
+            <p>Cada pessoa merece ser tratada com dignidade e respeito. Este glossário é um ponto de partida para entender melhor a diversidade humana e promover um mundo mais inclusivo para todas as pessoas.</p>
+            <div class="footer-icons">
+                <span>❤️</span>
+                <span>✨</span>
+                <span>🏳️‍🌈</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Bandeira Trans no Rodapé -->
+    <div class="trans-flag" style="margin-top: 2rem;">
+        <div class="stripe-1"></div>
+        <div class="stripe-2"></div>
+        <div class="stripe-3"></div>
+        <div class="stripe-4"></div>
+        <div class="stripe-5"></div>
+    </div>
+
+    <script>
+        // Dados dos termos
+        const termos = [
+            {
+                termo: "LGBTQIAPN+",
+                categoria: "sigla",
+                descricao: "Lésbicas, Gays, Bissexuais, Transgêneros, Queer/Questionando, Intersexo, Assexuais/Arromânticas, Pansexuais, Não-binárias e mais. Representa a diversidade de orientações sexuais e identidades de gênero.",
+                icon: "📚"
+            },
+            {
+                termo: "Identidade de Gênero",
+                categoria: "genero",
+                descricao: "Senso interno e individual de ser homem, mulher, ambos, nenhum ou estar em algum ponto do espectro de gênero. Não depende do sexo biológico atribuído ao nascer.",
+                icon: "👥"
+            },
+            {
+                termo: "Orientação Sexual",
+                categoria: "sexualidade",
+                descricao: "Atração emocional, romântica e/ou sexual que uma pessoa sente por outras. Inclui heterossexualidade, homossexualidade, bissexualidade, pansexualidade, assexualidade, entre outras.",
+                icon: "❤️"
+            },
+            {
+                termo: "Transgênero",
+                categoria: "genero",
+                descricao: "Pessoa cuja identidade de gênero difere do sexo atribuído no nascimento. Inclui homens trans, mulheres trans e pessoas não-binárias.",
+                icon: "👥"
+            },
+            {
+                termo: "Cisgênero",
+                categoria: "genero",
+                descricao: "Pessoa cuja identidade de gênero corresponde ao sexo atribuído no nascimento.",
+                icon: "👥"
+            },
+            {
+                termo: "Não-binário",
+                categoria: "genero",
+                descricao: "Identidade de gênero que não se encaixa exclusivamente nas categorias de homem ou mulher. Pode incluir identidades como agênero, gênero fluido, bigênero, entre outras.",
+                icon: "👥"
+            },
+            {
+                termo: "Gay",
+                categoria: "sexualidade",
+                descricao: "Pessoa que sente atração afetiva e/ou sexual por pessoas do mesmo gênero. Comumente usado para homens, mas pode ser usado por qualquer pessoa.",
+                icon: "❤️"
+            },
+            {
+                termo: "Lésbica",
+                categoria: "sexualidade",
+                descricao: "Mulher que sente atração afetiva e/ou sexual por outras mulheres.",
+                icon: "❤️"
+            },
+            {
+                termo: "Bissexual",
+                categoria: "sexualidade",
+                descricao: "Pessoa que sente atração afetiva e/ou sexual por pessoas de dois ou mais gêneros.",
+                icon: "❤️"
+            },
+            {
+                termo: "Pansexual",
+                categoria: "sexualidade",
+                descricao: "Pessoa que sente atração afetiva e/ou sexual por pessoas independentemente de seu gênero. A atração não é limitada ou determinada pelo gênero.",
+                icon: "❤️"
+            },
+            {
+                termo: "Assexual",
+                categoria: "sexualidade",
+                descricao: "Pessoa que não experimenta atração sexual ou experimenta em níveis muito baixos. Isso não impede conexões românticas ou emocionais.",
+                icon: "❤️"
+            },
+            {
+                termo: "Arromântico",
+                categoria: "sexualidade",
+                descricao: "Pessoa que não experimenta atração romântica ou experimenta em níveis muito baixos. Diferente de assexualidade, que se refere à atração sexual.",
+                icon: "❤️"
+            },
+            {
+                termo: "Queer",
+                categoria: "identidade",
+                descricao: "Termo guarda-chuva para pessoas que não se identificam como heterossexuais e/ou cisgênero. Ressignificado pela comunidade, é usado como forma de autoidentificação.",
+                icon: "✨"
+            },
+            {
+                termo: "Intersexo",
+                categoria: "biologico",
+                descricao: "Pessoa nascida com características sexuais (genitais, cromossomos, hormônios) que não se encaixam nas definições típicas de sexo masculino ou feminino.",
+                icon: "🧬"
+            },
+            {
+                termo: "Expressão de Gênero",
+                categoria: "genero",
+                descricao: "Forma como uma pessoa manifesta seu gênero através de roupas, comportamento, aparência e outras características. Pode ou não corresponder à identidade de gênero.",
+                icon: "👥"
+            },
+            {
+                termo: "Transição",
+                categoria: "genero",
+                descricao: "Processo pelo qual uma pessoa transgênero passa para viver de acordo com sua identidade de gênero. Pode incluir mudanças sociais, médicas e/ou legais, conforme o desejo da pessoa.",
+                icon: "👥"
+            },
+            {
+                termo: "Deadname",
+                categoria: "respeito",
+                descricao: "Nome de registro que não corresponde à identidade de gênero da pessoa. Usar o deadname de alguém sem consentimento é desrespeitoso e prejudicial.",
+                icon: "🤝"
+            },
+            {
+                termo: "Pronomes",
+                categoria: "respeito",
+                descricao: "Palavras usadas para se referir a alguém (ele/dele, ela/dela, elu/delu, etc.). Respeitar os pronomes de cada pessoa é fundamental para a dignidade e reconhecimento de sua identidade.",
+                icon: "🤝"
+            }
+        ];
+
+        // Categorias
+        const categorias = {
+            sigla: { nome: "Sigla" },
+            genero: { nome: "Gênero" },
+            sexualidade: { nome: "Sexualidade" },
+            identidade: { nome: "Identidade" },
+            biologico: { nome: "Biológico" },
+            respeito: { nome: "Respeito" }
+        };
+
+        // Renderizar termos
+        function renderTermos() {
+            const grid = document.getElementById('termsGrid');
+            
+            termos.forEach((termo, index) => {
+                const card = document.createElement('div');
+                card.className = 'term-card';
+                card.onclick = () => toggleCard(card);
+                
+                card.innerHTML = `
+                    <div class="term-header gradient-${termo.categoria}"></div>
+                    <div class="term-content">
+                        <div class="term-title-row">
+                            <h3 class="term-title">${termo.termo}</h3>
+                            <div class="term-icon bg-${termo.categoria}">${termo.icon}</div>
+                        </div>
+                        <span class="term-badge bg-${termo.categoria}">${categorias[termo.categoria].nome}</span>
+                        <p class="term-description">${termo.descricao}</p>
+                        <div class="term-read-more">Clique para ler mais →</div>
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // Toggle expansão do card
+        function toggleCard(card) {
+            const wasExpanded = card.classList.contains('expanded');
+            
+            // Remove expanded de todos
+            document.querySelectorAll('.term-card').forEach(c => {
+                c.classList.remove('expanded');
+            });
+            
+            // Toggle no card clicado
+            if (!wasExpanded) {
+                card.classList.add('expanded');
+                card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        // Inicializar ao carregar a página
+        document.addEventListener('DOMContentLoaded', renderTermos);
+    </script>
+</body>
+</html>
